@@ -116,9 +116,9 @@ window.LESSONS = [
     "yt": "https://www.youtube.com/watch?v=eGbNXqPdUa4&t=568s",
     "body": "\n    <h3>Terminal, TTY และคำสั่งพื้นฐาน</h3>\n    <ul>\n      <li><strong>Virtual Consoles:</strong> สลับ TTY1–TTY6 ด้วย <code>Ctrl + Alt + F1..F6</code></li>\n      <li><strong>Shell Prompt:</strong> <code>$</code> = ผู้ใช้ทั่วไป, <code>#</code> = <code>root</code>, <code>~</code> = Home Directory</li>\n      <li><strong>คีย์ลัดสำคัญ:</strong> <code>Tab</code> (เติมคำอัตโนมัติ), <code>Ctrl+r</code> (ค้นหาคำสั่งเก่า), <code>Ctrl+c</code> (ยกเลิกคำสั่ง), <code>!&lt;เลข&gt;</code> (รันซ้ำจาก <code>history</code>)</li>\n    </ul>\n    <pre><code>whoami; id\ntimedatectl\nfile /etc/passwd\nhead -n 5 /etc/passwd\ntail -n 5 /etc/passwd\nwc -l /etc/passwd</code></pre>",
     "concept": "Terminal คือช่องทางพิมพ์คำสั่ง Shell คือโปรแกรมที่ตีความคำสั่ง; command option argument เป็นองค์ประกอบต่างกัน",
-    "practice": "ลองพิมพ์คำสั่งทีละบรรทัดใน node1 ด้วย student",
-    "commands": "whoami\npwd\nls -la\nls --help",
-    "expected": "whoami คือ student และ pwd เป็นตำแหน่งปัจจุบัน",
+    "practice": "ตรวจ identity, built-in, PATH, environment และ exit status บน node1 โดยไม่แก้ระบบ",
+    "commands": "whoami\nhostname\npwd\ntype cd\ncommand -v ls\nprintf '%s\\n' \"$HOME\" \"$PATH\"\nLAB_NAME=node1\nexport LAB_NAME\nbash -c 'printf \"%s\\n\" \"$LAB_NAME\"'\ntrue\necho $?\nfalse\necho $?",
+    "expected": "type cd ระบุ built-in; PATH มีหลาย directory; child Bash แสดง node1; true คืน 0 และ false คืน 1",
     "questions": [
       {
         "q": "คำสั่งใดบอกตำแหน่งปัจจุบัน?",
@@ -139,6 +139,56 @@ window.LESSONS = [
         ],
         "answer": 1,
         "explain": "ถูกต้อง! เครื่องหมาย ~ แทน Home Directory ของผู้ใช้ปัจจุบัน (/home/student) และ $ แสดงว่าเป็นผู้ใช้ทั่วไป (ไม่ใช่ root ซึ่งจะแสดง #)"
+      },
+      {
+        "q": "คำสั่ง cd เป็นอะไรใน Bash?",
+        "options": [
+          "Shell built-in",
+          "Kernel module",
+          "Filesystem"
+        ],
+        "answer": 0,
+        "explain": "cd ต้องเปลี่ยน working directory ของ Shell ปัจจุบัน"
+      },
+      {
+        "q": "ชื่อไฟล์มีช่องว่าง ควรส่งเป็น argument เดียวอย่างไร?",
+        "options": [
+          "ls -l my report.txt",
+          "ls -l 'my report.txt'",
+          "ls -l | my report.txt"
+        ],
+        "answer": 1,
+        "explain": "quote รักษาช่องว่างภายใน argument"
+      },
+      {
+        "q": "เมื่อชื่อโปรแกรมไม่มี / และไม่ใช่ built-in/alias/function Bash ใช้อะไรค้น?",
+        "options": [
+          "HOME",
+          "PATH",
+          "UID"
+        ],
+        "answer": 1,
+        "explain": "PATH คือรายการ directory คั่นด้วย colon"
+      },
+      {
+        "q": "export ตัวแปรมีผลอย่างไร?",
+        "options": [
+          "ส่งให้โปรแกรมลูกที่รันหลังจากนั้น",
+          "เปลี่ยนทุก session",
+          "แก้ Kernel"
+        ],
+        "answer": 0,
+        "explain": "export ส่ง environment ไป child process"
+      },
+      {
+        "q": "ต้องการตรวจผลคำสั่งล่าสุด ควรใช้?",
+        "options": [
+          "echo $HOME",
+          "echo $?",
+          "echo $PATH"
+        ],
+        "answer": 1,
+        "explain": "$? คือ exit status ล่าสุด ต้องอ่านทันที"
       }
     ],
     "reference": "\n<div class=\"section-card\">\n<h3>2.1 วิธีการเข้าถึง Command Line และ Virtual Consoles (TTY)</h3>\n<ul>\n<li><strong>ผ่านหน้าจอ GNOME Desktop (GUI):</strong> ล็อกอินด้วยบัญชีผู้ใช้ (เช่น <code>student</code>) คลิก <strong>Activities</strong> มุมซ้ายบน → เลือกไอคอน <strong>Terminal</strong> (ขยายตัวอักษรกด <code>Ctrl</code> + <code>+</code>, ย่อกด <code>Ctrl</code> + <code>-</code>)</li>\n<li><strong>ผ่าน Virtual Consoles (TTY) บนเครื่อง Text-only / Server:</strong> กดคีย์ลัด <code>Ctrl</code> + <code>Alt</code> + <code>F1</code> ถึง <code>F6</code> เพื่อสลับหน้าจอ Terminal เสมือนได้สูงสุด 6 หน้าจอพร้อมกัน (ในระบบที่มี GUI หน้าจอ F1/F2 มักเป็นหน้าจอ Desktop ส่วน F3–F6 เป็น Text Console)</li>\n<li><strong>การอ่านโครงสร้าง Shell Prompt:</strong> <code>[student@rocky1 ~]$</code>\n<ul>\n<li><code>student</code> = ชื่อผู้ใช้ปัจจุบัน (Username)</li>\n<li><code>rocky1</code> = ชื่อเครื่องเซิร์ฟเวอร์ (Hostname)</li>\n<li><code>~</code> = ตำแหน่งปัจจุบัน (<code>~</code> แทน Home Directory ของผู้ใช้)</li>\n<li><code>$</code> = ผู้ใช้ทั่วไป (Regular User) | <code>#</code> = ผู้ดูแลระบบสูงสุด (<code>root</code>)</li>\n</ul>\n</li>\n</ul>\n</div>\n<div class=\"section-card\">\n<h3>2.2 กลไกของ Shell (Bash) และชุดคำสั่งพื้นฐานที่ต้องใช้คล่อง</h3>\n<p><strong>Bash (Bourne Again Shell)</strong> ทำหน้าที่เป็นล่าม (Command Interpreter) แปลงข้อความคำสั่งที่มนุษย์พิมพ์ให้เป็นคำสั่งระดับระบบส่งให้ <strong>Linux Kernel</strong> ประมวลผล และ Linux เป็นระบบ <strong>Case-Sensitive</strong> (ตัวพิมพ์เล็ก-ใหญ่ถือเป็นคนละคำสั่ง)</p>\n<table>\n<tr><th>คำสั่ง / คีย์ลัด</th><th>หน้าที่และการใช้งานละเอียด</th><th>ตัวอย่าง</th></tr>\n<tr><td><code>whoami</code> / <code>id</code></td><td>ดูชื่อผู้ใช้ปัจจุบัน (<code>whoami</code>) และดู UID, GID, กลุ่มทั้งหมด (<code>id</code>)</td><td><code>whoami; id</code></td></tr>\n<tr><td><code>timedatectl</code> / <code>date</code></td><td>ดูและตั้งค่าวันที่ เวลา และ Timezone (<code>timedatectl</code> เป็นเครื่องมือยุคใหม่)</td><td><code>timedatectl</code></td></tr>\n<tr><td><code>passwd</code></td><td>เปลี่ยนรหัสผ่าน (ผู้ใช้ทั่วไปต้องตั้งตามนโยบายความซับซ้อน ส่วน <code>root</code> ตั้งแบบใดก็ได้)</td><td><code>passwd</code></td></tr>\n<tr><td><code>file &lt;file&gt;</code></td><td>ตรวจสอบชนิดที่แท้จริงของไฟล์ (เพราะ Linux ไม่ยึดติดกับนามสกุลไฟล์)</td><td><code>file /etc/passwd</code></td></tr>\n<tr><td><code>cat</code> / <code>more</code> / <code>less</code></td><td>แสดงเนื้อหาไฟล์ข้อความ (<code>less</code> เลื่อนขึ้น-ลงได้ กด <code>q</code> เพื่อออก)</td><td><code>less /etc/passwd</code></td></tr>\n<tr><td><code>head</code> / <code>tail</code></td><td>ดู 10 บรรทัดแรก (<code>head</code>) หรือ 10 บรรทัดสุดท้าย (<code>tail</code>) ระบุจำนวนด้วย <code>-n</code></td><td><code>tail -n 5 /etc/passwd</code></td></tr>\n<tr><td><code>wc</code></td><td>นับจำนวนบรรทัด (<code>-l</code>), คำ (<code>-w</code>) และตัวอักษร/ไบต์ (<code>-c</code>)</td><td><code>wc -l /etc/passwd</code></td></tr>\n<tr><td><code>history</code> / <code>!N</code> / <code>Ctrl+r</code></td><td>ดูประวัติคำสั่ง, รันซ้ำด้วย <code>!หมายเลข</code>, หรือค้นหาคำสั่งเก่าแบบโต้ตอบด้วย <code>Ctrl+r</code></td><td><code>!35</code></td></tr>\n<tr><td><code>Tab</code> / <code>Ctrl+c</code></td><td><code>Tab</code> เติมชื่อคำสั่ง/Path อัตโนมัติ | <code>Ctrl+c</code> ยกเลิกคำสั่งที่กำลังทำงานทันที</td><td><code>cat /etc/pas&lt;Tab&gt;</code></td></tr>\n</table>\n</div>\n",
@@ -150,11 +200,11 @@ window.LESSONS = [
     "title": "3. Manage Files From CLI & Links",
     "time": "00:41:13",
     "yt": "https://www.youtube.com/watch?v=eGbNXqPdUa4&t=2473s",
-    "body": "\n    <h3>FHS, Path และ Soft Link vs Hard Link</h3>\n    <ul>\n      <li><strong>โครงสร้างสำคัญ:</strong> <code>/etc</code> (Config), <code>/var</code> (Log/Web/DB), <code>/boot</code> (Kernel/GRUB2), <code>/dev</code> (Hardware), <code>/run</code> (Runtime ล้างเมื่อรีบูต), <code>/root</code> (Home ของ root)</li>\n      <li><strong>Soft Link (<code>ln -s</code>):</strong> เหมือน Shortcut มีคนละ Inode ชี้โฟลเดอร์และข้าม Partition ได้ ถ้าลบต้นฉบับลิงก์จะเสีย</li>\n      <li><strong>Hard Link (<code>ln</code>):</strong> ชื่อเรียกอีกชื่อของ Inode เดียวกัน ใช้ได้เฉพาะไฟล์ใน Partition เดียวกัน ลบต้นฉบับข้อมูลไม่หาย</li>\n    </ul>\n    <pre><code>mkdir -p /tmp/dir1/dir2\ncp -a /etc/hosts /tmp/dir1/\nln -s /tmp/dir1/hosts /tmp/soft_hosts\nln /tmp/dir1/hosts /tmp/hard_hosts\nls -li /tmp/*hosts</code></pre>",
+    "body": "\n    <h3>FHS, Path และ Soft Link vs Hard Link</h3>\n    <ul>\n      <li><strong>โครงสร้างสำคัญ:</strong> <code>/etc</code> (Config), <code>/var</code> (Log/Web/DB), <code>/boot</code> (Kernel/GRUB2), <code>/dev</code> (Hardware), <code>/run</code> (Runtime ล้างเมื่อรีบูต), <code>/root</code> (Home ของ root)</li>\n      <li><strong>Soft Link (<code>ln -s</code>):</strong> เหมือน Shortcut มีคนละ Inode ชี้โฟลเดอร์และข้าม Partition ได้ ถ้าลบต้นฉบับลิงก์จะเสีย</li>\n      <li><strong>Hard Link (<code>ln</code>):</strong> ชื่อเรียกอีกชื่อของ Inode เดียวกัน ใช้ได้เฉพาะใน filesystem เดียวกัน ลบชื่อแรกแล้วข้อมูลยังอยู่หากมี hard link หรือ open file reference เหลืออยู่</li>\n    </ul>\n    <p>ใช้ Guided Lab ในเนื้อหาหลักเพื่อสร้าง directory ใหม่ด้วย mktemp และตรวจ inode โดยไม่ชนไฟล์ใน /tmp</p>",
     "concept": "ไฟล์อยู่ในต้นไม้ที่เริ่มจาก /; hard link เป็นชื่ออีกชื่อของ inode เดียวกัน ส่วน symlink ชี้ไปที่ path",
-    "practice": "สร้างไฟล์ใน home ของตนเอง ทดลองสร้างสองชนิดลิงก์และลบชื่อเดิม",
-    "commands": "mkdir -p ~/academy-links\ncd ~/academy-links\necho hello > original\nln original hard\nln -s original soft\nls -li\nrm original\ncat hard\ncat soft",
-    "expected": "hard ยังอ่านได้; soft แจ้ง No such file or directory",
+    "practice": "สร้าง directory ใหม่ภายใน home แล้วพิสูจน์ hard link กับ symlink ด้วย inode",
+    "commands": "lab=$(mktemp -d \"$HOME/academy-links.XXXXXX\")\ncd \"$lab\"\nprintf 'hello\\n' > original\nln original hard\nln -s original soft\nls -li\nprintf 'changed\\n' >> hard\ncat original\nrm -- original\ncat hard\ncat soft",
+    "expected": "original/hard มี inode เดียวกัน; หลัง unlink original ยังอ่าน hard ได้ แต่ soft ชี้ชื่อที่ไม่มีอยู่",
     "questions": [
       {
         "q": "ลิงก์ใดใช้ inode เดียวกับชื่อเดิม?",
@@ -174,7 +224,57 @@ window.LESSONS = [
           "เมื่อแก้ไขข้อมูลผ่าน Hard Link ไฟล์ต้นฉบับจะไม่ได้รับผลกระทบ"
         ],
         "answer": 1,
-        "explain": "ถูกต้อง! Hard Link คือชื่อเรียกอีกชื่อของข้อมูลก้อนเดียวกัน (Inode เดียวกัน) สร้างได้เฉพาะกับไฟล์ปกติใน Partition เดียวกัน และข้อมูลจะอยู่จนกว่าจะลบครบทุกชื่อ"
+        "explain": "Hard link เป็นอีกชื่อที่อ้าง inode เดียวกันใน filesystem เดียวกัน ข้อมูลยังอยู่ขณะมี link หรือ open file reference เหลืออยู่"
+      },
+      {
+        "q": "Path ใดเป็น absolute?",
+        "options": [
+          "../etc",
+          "etc/passwd",
+          "/etc/passwd"
+        ],
+        "answer": 2,
+        "explain": "absolute เริ่มที่ /"
+      },
+      {
+        "q": "rm ชื่อแรกของไฟล์ที่ยังมี hard link เกิดอะไร?",
+        "options": [
+          "inode ถูกลบทันที",
+          "ชื่ออื่นยังอ่าน inode เดิมได้",
+          "ทุก symlink จะเปลี่ยนเป้าหมายเอง"
+        ],
+        "answer": 1,
+        "explain": "unlink ลบ directory entry ไม่ใช่ลบข้อมูลทันที"
+      },
+      {
+        "q": "Soft link ชี้ข้าม filesystem ได้หรือไม่?",
+        "options": [
+          "ได้ เพราะเก็บ path",
+          "ไม่ได้ทุกกรณี",
+          "ได้เฉพาะ root"
+        ],
+        "answer": 0,
+        "explain": "symlink เก็บ path ไม่ใช่การอ้าง inode ใน filesystem เดียวกัน"
+      },
+      {
+        "q": "ls -li ใช้ดูอะไรเพิ่มเติม?",
+        "options": [
+          "inode number",
+          "CPU",
+          "IP"
+        ],
+        "answer": 0,
+        "explain": "-i แสดง inode number"
+      },
+      {
+        "q": "ลบ log แล้ว df ยังไม่ลดลง สาเหตุหนึ่งคือ?",
+        "options": [
+          "process ยังถือ file reference อยู่",
+          "rm เพิ่ม RAM เสมอ",
+          "inode number เปลี่ยน"
+        ],
+        "answer": 0,
+        "explain": "พื้นที่ยังอาจไม่ถูกคืนเมื่อมี open file reference"
       }
     ],
     "reference": "\n<div class=\"section-card\">\n<h3>3.1 โครงสร้างระบบไฟล์มาตรฐาน (Filesystem Hierarchy Standard)</h3>\n<p>ใน Linux <strong>ทุกสิ่งทุกอย่างคือไฟล์ (Everything is a file)</strong> เริ่มต้นจากจุดสูงสุดคือ <code>/</code> (Root Directory):</p>\n<table>\n<tr><th>ไดเรกทอรี</th><th>หน้าที่สำคัญในระบบ</th></tr>\n<tr><td><code>/</code></td><td>Root Directory จุดเริ่มต้นสูงสุดของระบบไฟล์ทั้งหมด</td></tr>\n<tr><td><code>/bin</code> &amp; <code>/usr/bin</code></td><td>คำสั่งพื้นฐาน (Binaries) ที่ผู้ใช้ทั่วไปเรียกใช้งานได้ (ใน RHEL ใหม่ <code>/bin</code> ลิงก์ไป <code>/usr/bin</code>)</td></tr>\n<tr><td><code>/sbin</code> &amp; <code>/usr/sbin</code></td><td>คำสั่งสำหรับผู้ดูแลระบบ (System Binaries) เช่น <code>ip</code>, <code>reboot</code></td></tr>\n<tr><td><code>/boot</code></td><td>ไฟล์สำหรับบูตระบบปฏิบัติการ เช่น Kernel (<code>vmlinuz</code>), <code>initramfs</code>, GRUB</td></tr>\n<tr><td><code>/dev</code></td><td>Device Files ตัวแทนอุปกรณ์ฮาร์ดแวร์ เช่น ดิสก์ (<code>/dev/nvme0n1</code>), <code>/dev/null</code></td></tr>\n<tr><td><code>/etc</code></td><td>ไฟล์ตั้งค่าหลักของระบบและเซอร์วิสทั้งหมด (Configuration Files)</td></tr>\n<tr><td><code>/home</code> &amp; <code>/root</code></td><td><code>/home/&lt;user&gt;</code> คือพื้นที่ส่วนตัวผู้ใช้ทั่วไป ส่วน <code>/root</code> คือพื้นที่ส่วนตัวของ <code>root</code></td></tr>\n<tr><td><code>/run</code></td><td>ข้อมูลชั่วคราวขณะระบบทำงาน (Runtime Data) ถูกล้างใหม่ทุกครั้งที่รีบูต</td></tr>\n<tr><td><code>/tmp</code> &amp; <code>/var/tmp</code></td><td>พื้นที่เก็บไฟล์ชั่วคราวของระบบและแอปพลิเคชัน</td></tr>\n<tr><td><code>/usr</code></td><td>โปรแกรม แอปพลิเคชัน ไลบรารี และเอกสารคู่มือที่ติดตั้งในระบบ</td></tr>\n<tr><td><code>/var</code></td><td>ข้อมูลที่มีการเปลี่ยนแปลงตลอดเวลา (Variable Data) เช่น <code>/var/log</code>, <code>/var/www</code></td></tr>\n</table>\n</div>\n<div class=\"section-card\">\n<h3>3.2 Absolute Path vs Relative Path และคำสั่งจัดการไฟล์</h3>\n<ul>\n<li><strong>Absolute Path:</strong> ขึ้นต้นด้วย <code>/</code> เสมอ อ้างอิงจากจุดเริ่มต้นสูงสุด ไม่ว่าอยู่ที่ไหนก็ชี้ไปจุดเดิม เช่น <code>/usr/bin/passwd</code></li>\n<li><strong>Relative Path:</strong> อ้างอิงจากตำแหน่งปัจจุบัน (<code>.</code> = โฟลเดอร์ปัจจุบัน, <code>..</code> = ถอยขึ้นไป 1 ชั้น) เช่น <code>../../usr/bin</code></li>\n<li><strong>คำสั่งสำคัญ:</strong> <code>pwd</code> (ดูตำแหน่งปัจจุบัน), <code>which &lt;cmd&gt;</code> (หา Path ของคำสั่ง), <code>mkdir -p a/b/c</code> (สร้างโฟลเดอร์ซ้อนหลายชั้น), <code>touch file</code> (สร้างไฟล์เปล่า/อัปเดตเวลา), <code>cp -rv</code> (คัดลอก), <code>mv</code> (ย้าย/เปลี่ยนชื่อ), <code>rmdir</code> (ลบโฟลเดอร์ว่าง), <code>rm -rf</code> (ลบโฟลเดอร์และเนื้อหาทั้งหมดแบบบังคับ — ระวังสูงสุด!)</li>\n</ul>\n</div>\n<div class=\"section-card\">\n<h3>3.3 Soft Link (Symbolic Link) vs Hard Link</h3>\n<table>\n<tr><th>หัวข้อเปรียบเทียบ</th><th>Soft Link (<code>ln -s target link</code>)</th><th>Hard Link (<code>ln target link</code>)</th></tr>\n<tr><td>หลักการทำงาน</td><td>เหมือน Shortcut ชี้ไปยัง Path ของต้นฉบับ</td><td>ตั้งชื่อเรียกอีกชื่อหนึ่งให้ข้อมูลก้อนเดียวกัน</td></tr>\n<tr><td>หมายเลข Inode (<code>ls -li</code>)</td><td><strong>คนละ Inode Number</strong> กับไฟล์ต้นฉบับ (ขึ้นต้นด้วย <code>l</code>)</td><td><strong>Inode Number เดียวกัน</strong> กับไฟล์ต้นฉบับ</td></tr>\n<tr><td>ใช้กับไดเรกทอรี / ข้ามดิสก์</td><td>สร้างกับโฟลเดอร์ได้ และข้าม Partition ได้</td><td><strong>ใช้ได้เฉพาะไฟล์ปกติเท่านั้น</strong> และต้องอยู่ Partition เดียวกัน</td></tr>\n<tr><td>เมื่อลบไฟล์ต้นฉบับทิ้ง</td><td>ลิงก์จะเสียทันที (Broken Link)</td><td><strong>ข้อมูลยังอยู่ครบ</strong> ตราบใดที่ยังเหลือ Hard Link อย่างน้อย 1 ชื่อ</td></tr>\n</table>\n</div>\n",
@@ -188,9 +288,9 @@ window.LESSONS = [
     "yt": "https://www.youtube.com/watch?v=eGbNXqPdUa4&t=4864s",
     "body": "\n    <h3>การค้นหาคู่มือในห้องสอบที่ไม่มีอินเทอร์เน็ต</h3>\n    <ul>\n      <li><code>&lt;cmd&gt; --help</code> : ดูสรุปตัวเลือกอย่างรวดเร็ว</li>\n      <li><code>man 5 passwd</code> : ระบุ Section (1 = User Cmd, 5 = Config File Format, 8 = Admin Cmd)</li>\n      <li><code>man -k &lt;keyword&gt;</code> หรือ <code>apropos &lt;keyword&gt;</code> : ค้นหาคำสั่งจากคำอธิบาย</li>\n      <li><code>/usr/share/doc/&lt;pkg&gt;/</code> : ไฟล์ตัวอย่าง Config และ README ของแต่ละแพ็กเกจ</li>\n    </ul>",
     "concept": "man มีหลายหมวด; section 1 สำหรับคำสั่ง 5 สำหรับรูปแบบไฟล์ 8 สำหรับคำสั่งผู้ดูแล",
-    "practice": "หาคู่มือ passwd ทั้งคำสั่งและไฟล์โดยไม่ใช้อินเทอร์เน็ต กด q เพื่อออก",
-    "commands": "man 1 passwd\nman 5 passwd\nls /usr/share/doc",
-    "expected": "คู่มือคนละหมวดและเนื้อหาต่างกัน",
+    "practice": "ใช้คู่มือ offline เพื่อหาความหมายของ passwd และ /etc/passwd รวมถึง Bash built-in",
+    "commands": "man 5 passwd\nman 1 passwd\nman -k password\nhelp cd\nrpm -qd bash",
+    "expected": "section 5 อธิบายรูปแบบไฟล์; section 1 อธิบายคำสั่ง; q ออกจาก pager ทีละหน้า; ผลค้นอาจต่างตามเอกสารที่ติดตั้ง",
     "questions": [
       {
         "q": "ต้องการรูปแบบไฟล์ /etc/passwd ใช้คำสั่งใด?",
@@ -210,7 +310,47 @@ window.LESSONS = [
           "passwd --help"
         ],
         "answer": 1,
-        "explain": "ถูกต้อง! Section 5 คือคู่มือหมวด File Formats and Conventions ส่วน man passwd เฉยๆ จะเปิด Section 1 ซึ่งเป็นคู่มือของคำสั่ง /usr/bin/passwd"
+        "explain": "Section 5 อธิบาย file formats; man passwd โดยไม่ระบุ section จะเลือกตามคู่มือที่ติดตั้งและลำดับค้นหา จึงควรระบุ 5 โดยตรง"
+      },
+      {
+        "q": "ต้องการคู่มือ built-in cd เริ่มจาก?",
+        "options": [
+          "help cd",
+          "man 5 cd",
+          "rpm -q cd"
+        ],
+        "answer": 0,
+        "explain": "help เป็น built-in ที่อธิบายคำสั่งภายใน Bash"
+      },
+      {
+        "q": "man -k password ทำอะไร?",
+        "options": [
+          "เปลี่ยน password",
+          "ค้นชื่อ/คำอธิบายคู่มือจาก keyword",
+          "อ่าน /etc/shadow"
+        ],
+        "answer": 1,
+        "explain": "apropos หรือ man -k ค้นฐานข้อมูลคู่มือ"
+      },
+      {
+        "q": "ใน SYNOPSIS [OPTION] หมายถึง?",
+        "options": [
+          "มักเป็นส่วนที่เลือกใส่ได้",
+          "ต้องพิมพ์วงเล็บทุกครั้ง",
+          "เป็น path เสมอ"
+        ],
+        "answer": 0,
+        "explain": "อ่าน convention จากคู่มือของโปรแกรม"
+      },
+      {
+        "q": "ใน pager แบบ less ใช้ปุ่มใดค้นข้อความ?",
+        "options": [
+          "q",
+          "/keyword",
+          "Ctrl+C"
+        ],
+        "answer": 1,
+        "explain": "/ ใช้ค้น แล้ว n ไปผลถัดไป"
       }
     ],
     "reference": "\n<div class=\"section-card\">\n<h3>4.1 การค้นหาคู่มือและ Sections ใน Manual Pages (<code>man</code>)</h3>\n<ul>\n<li><strong>Option <code>--help</code>:</strong> คำสั่ง 99% รองรับการต่อท้ายด้วย <code>--help</code> เพื่อแสดงสรุปวิธีใช้และตัวเลือกทั้งหมดอย่างรวดเร็ว เช่น <code>passwd --help</code></li>\n<li><strong>Manual Pages (<code>man</code>):</strong> เปิดคู่มือฉบับเต็ม เช่น <code>man passwd</code> (กด <code>/คำค้น</code> เพื่อค้นหา, กด <code>n</code> เพื่อเลื่อนจุดถัดไป, กด <code>q</code> เพื่อออก)</li>\n<li><strong>ความสำคัญของเลข Section ใน <code>man</code>:</strong>\n<ul>\n<li><strong>Section 1:</strong> User Commands (ไฟล์คำสั่งที่รันได้)</li>\n<li><strong>Section 5:</strong> File Formats and Conventions (รูปแบบและโครงสร้างไฟล์ตั้งค่า)</li>\n<li><strong>Section 8:</strong> System Administration Commands (คำสั่งดูแลระบบ)</li>\n</ul>\n</li>\n</ul>\n<div class=\"callout\">\n<strong>จุดสำคัญสำหรับข้อสอบ RHCSA:</strong> คำสั่ง <code>passwd</code> (โปรแกรมเปลี่ยนรหัสผ่าน) และไฟล์ <code>/etc/passwd</code> (ฐานข้อมูลบัญชีผู้ใช้) ใช้ชื่อเดียวกัน! หากพิมพ์ <code>man passwd</code> ระบบจะเปิด Section 1 ให้ก่อนเสมอ หากต้องการดูโครงสร้างไฟล์ <code>/etc/passwd</code> ต้องระบุเลข Section 5 กำกับ:<br/>\n<code>man 5 passwd</code>\n</div>\n</div>\n",
@@ -224,9 +364,9 @@ window.LESSONS = [
     "yt": "https://www.youtube.com/watch?v=eGbNXqPdUa4&t=5134s",
     "body": "\n    <h3>I/O Redirection &amp; Pipelines</h3>\n    <ul>\n      <li><code>&gt;</code> เขียนทับ, <code>&gt;&gt;</code> ต่อท้าย, <code>2&gt;/dev/null</code> ทิ้ง Error, <code>&amp;&gt;</code> รวม stdout+stderr, <code>|</code> ส่งต่อคำสั่ง, <code>tee</code> แสดงจอพร้อมลงไฟล์</li>\n      <li><code>grep -i</code> (ไม่สนพิมพ์เล็ก-ใหญ่), <code>-v</code> (กลับเงื่อนไข), <code>-n</code> (เลขบรรทัด), <code>-E</code> (Regex), <code>-B/-A</code> (บริบทก่อน/หลัง)</li>\n    </ul>\n    <h3>คีย์ลัด Vim ที่ต้องคล่อง</h3>\n    <p><code>i / A / o / O</code> (เข้า Insert) • <code>Esc</code> (กลับ Command Mode) • <code>yy</code> (คัดลอก) • <code>dd</code> (ลบ) • <code>p</code> (วาง) • <code>u</code> (Undo) • <code>:wq</code> (บันทึกและออก) • <code>:q!</code> (ออกไม่บันทึก)</p><h3>ทางเลือกสำหรับมือใหม่: nano</h3><p>ตรวจด้วย <code>command -v nano</code> ก่อน หากไม่มีให้ติดตั้งเมื่อ repo พร้อม แล้วลอง <code>nano ~/notes.txt</code> กด Ctrl+O, Enter เพื่อบันทึก และ Ctrl+X เพื่อออก; ฝึก Vim ด้วย <code>vimtutor</code> หากมี</p>",
     "concept": "stdin คือข้อมูลเข้า stdout คือผลลัพธ์ stderr คือข้อความผิดพลาด; pipe ส่ง stdout ต่อให้คำสั่งถัดไป",
-    "practice": "ทดลองเขียนไฟล์และค้นหาคำ; เปิด nano หากติดตั้งไว้ หรือ vim แล้วกด i, Esc, :wq",
-    "commands": "mkdir -p ~/academy-text\ncd ~/academy-text\nprintf \"apple\\nbanana\\n\" > fruits.txt\necho cherry >> fruits.txt\ngrep -n banana fruits.txt\ncat fruits.txt",
-    "expected": "grep แสดง 2:banana; ไฟล์มีสามบรรทัด",
+    "practice": "สร้าง log จำลองใน directory ใหม่ กรองข้อความ แยก stdout/stderr และทดลองแก้ไฟล์",
+    "commands": "lab=$(mktemp -d \"$HOME/academy-text.XXXXXX\")\ncd \"$lab\"\nprintf 'INFO started\\nWARN disk usage\\nERROR connection\\ninfo recovered\\n' > app.log\ngrep -n 'ERROR' app.log\ngrep -Ei '^(ERROR|WARN)' app.log | tee issues.txt\nwc -l issues.txt\ncat app.log missing.txt > result.txt 2> errors.txt\ncat errors.txt",
+    "expected": "grep -n แสดง 3:ERROR connection; issues.txt มี 2 บรรทัด; result.txt มี stdout และ errors.txt มีข้อความไฟล์ missing.txt ไม่พบ",
     "questions": [
       {
         "q": "สัญลักษณ์ใดเขียนต่อท้ายไฟล์?",
@@ -247,6 +387,66 @@ window.LESSONS = [
         ],
         "answer": 1,
         "explain": "ถูกต้อง! เลข 2 คือ Standard Error (stderr) การใช้ 2> /dev/null จะส่งข้อความ Error ทั้งหมดไปทิ้งที่ /dev/null และเหลือเฉพาะผลลัพธ์ที่สำเร็จบนหน้าจอ"
+      },
+      {
+        "q": "Pipe | ส่งอะไรเป็นค่าเริ่มต้น?",
+        "options": [
+          "stderr เท่านั้น",
+          "stdout ไป stdin ของคำสั่งถัดไป",
+          "ทั้ง stdout/stderr เสมอ"
+        ],
+        "answer": 1,
+        "explain": "stderr แยก stream และต้อง redirect เองถ้าต้องการรวม"
+      },
+      {
+        "q": "cmd > out 2>&1 ทำอะไร?",
+        "options": [
+          "ทั้ง stdout/stderr ไป out",
+          "เฉพาะ stderr ไป Terminal",
+          "ต่อท้าย out"
+        ],
+        "answer": 0,
+        "explain": "2>&1 ทำสำเนาปลายทาง stdout หลัง stdout ถูก redirect"
+      },
+      {
+        "q": "grep -F ใช้ทำอะไร?",
+        "options": [
+          "มอง pattern เป็น literal",
+          "ขยาย filesystem",
+          "เปลี่ยน owner"
+        ],
+        "answer": 0,
+        "explain": "-F เป็น fixed strings ไม่ตีความ regex"
+      },
+      {
+        "q": "grep ไม่พบข้อความ คืน exit status ใดตาม GNU grep?",
+        "options": [
+          "0",
+          "1",
+          "2 เสมอ"
+        ],
+        "answer": 1,
+        "explain": "1 คือ no match; 2 คือ error โดยทั่วไป"
+      },
+      {
+        "q": "Vim กด i แล้วพิมพ์เสร็จ ต้องทำอย่างไรเพื่อบันทึกออก?",
+        "options": [
+          "พิมพ์ :wq ใน Insert mode",
+          "Esc แล้ว :wq แล้ว Enter",
+          "Ctrl+C แล้ว rm"
+        ],
+        "answer": 1,
+        "explain": "Esc กลับ Normal mode ก่อนใช้ command-line mode"
+      },
+      {
+        "q": "เมื่อใช้ > กับไฟล์ที่มีอยู่ ผลทั่วไปคือ?",
+        "options": [
+          "ต่อท้าย",
+          "เขียนทับหรือ truncate",
+          "ไม่เปลี่ยนอะไร"
+        ],
+        "answer": 1,
+        "explain": "Shell เปิดปลายทางแบบ truncate ก่อนเริ่มโปรแกรมตามปกติ"
       }
     ],
     "reference": "\n<div class=\"section-card\">\n<h3>5.1 I/O Redirection, Pipe (<code>|</code>) และ <code>tee</code></h3>\n<ul>\n<li><strong>File Descriptors มาตรฐาน:</strong> <code>0</code> = stdin (ข้อมูลเข้า), <code>1</code> = stdout (ผลลัพธ์ปกติ), <code>2</code> = stderr (ข้อความ Error)</li>\n<li><code>&gt;</code> : บันทึก stdout ลงไฟล์โดย <strong>เขียนทับ (Overwrite)</strong> เนื้อหาเดิมทั้งหมด เช่น <code>echo \"hi\" &gt; file.txt</code></li>\n<li><code>&gt;&gt;</code> : บันทึก stdout ลงไฟล์โดย <strong>เขียนต่อท้าย (Append)</strong> ไม่ลบของเก่า เช่น <code>echo \"line2\" &gt;&gt; file.txt</code></li>\n<li><code>2&gt;</code> และ <code>2&gt; /dev/null</code> : แยกส่งเฉพาะ Error ลงไฟล์ หรือทิ้งลงหลุมดำ <code>/dev/null</code> เช่น <code>find / -name fstab 2&gt; /dev/null</code></li>\n<li><code>|</code> (Pipe) : ส่ง stdout ของคำสั่งซ้ายไปเป็น stdin ของคำสั่งขวา เช่น <code>cat /etc/passwd | grep -i student</code> (<code>-i</code> = ไม่สนตัวพิมพ์เล็ก-ใหญ่, <code>-v</code> = กลับด้านผลลัพธ์)</li>\n<li><code>tee</code> : แยกข้อมูลออก 2 ทางพร้อมกัน คือ <strong>แสดงบนหน้าจอด้วย และบันทึกลงไฟล์ด้วย</strong> เช่น <code>ls -l | tee output.txt</code></li>\n</ul>\n</div>\n<div class=\"section-card\">\n<h3>5.2 คีย์ลัดโปรแกรมแก้ไขข้อความ Vi / Vim</h3>\n<p>ใน RHEL <code>vim</code> มีระบบ <strong>Syntax Highlighting</strong> ช่วยแยกสีความถูกต้องของไฟล์ตั้งค่าใน <code>/etc</code> กด <code>Esc</code> เพื่อกลับสู่ <strong>Command Mode</strong> เสมอ</p>\n<table>\n<tr><th>กลุ่มคำสั่ง</th><th>ปุ่ม / คำสั่งใน Vim</th><th>การทำงาน</th></tr>\n<tr><td>เข้าสู่โหมดพิมพ์ (Insert Mode)</td><td><code>i</code> / <code>Shift+a</code> / <code>o</code> / <code>Shift+o</code></td><td><code>i</code> แทรกจุดปัจจุบัน | <code>A</code> ท้ายบรรทัด | <code>o</code> เปิดบรรทัดใหม่ด้านล่าง | <code>O</code> เปิดบรรทัดใหม่ด้านบน</td></tr>\n<tr><td>คัดลอก ลบ วาง ย้อนกลับ</td><td><code>yy</code> / <code>dd</code> / <code>cc</code> / <code>p</code> / <code>u</code></td><td><code>yy</code> คัดลอกบรรทัด | <code>dd</code> ลบบรรทัด (<code>4dd</code> ลบ 4 บรรทัด) | <code>cc</code> ลบและพิมพ์ใหม่ | <code>p</code> วาง | <code>u</code> Undo</td></tr>\n<tr><td>กระโดดไปบรรทัดที่ระบุ</td><td><code>:16</code></td><td>ข้ามไปยังบรรทัดที่ 16 ทันที</td></tr>\n<tr><td>บันทึกและออกจากโปรแกรม</td><td><code>:w</code> / <code>:wq</code> / <code>:x</code> / <code>:q!</code></td><td><code>:w</code> บันทึก | <code>:wq</code> หรือ <code>:x</code> บันทึกและออก | <code>:q!</code> <strong>ออกทันทีโดยไม่บันทึก</strong></td></tr>\n</table>\n</div>\n",

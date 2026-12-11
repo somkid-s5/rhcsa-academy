@@ -52,3 +52,7 @@ All 35 Beginner lessons now use individually ordered narrative blocks with optio
 ### V7 incremental chapter upgrade — Chapter 1 (Getting Started With RHEL)
 
 The first RH124 chapter now has an extended beginner narrative, corrected user-space/kernel diagram, six contextual interactive teaching components (OS versus kernel, read-request walkthrough, RAM/cache model, annotated free output, guided read-only inspection, incident), and seven quiz questions. Original quiz index 0 retained. The rest of the 35-module curriculum stays at V6. Sample outputs are illustrative; actual RHEL 10 VM execution and browser E2E validation remain outstanding.
+
+### V7 incremental upgrade — RH124 Chapters 2–5
+
+Expanded command-line semantics, path and inode behavior, offline documentation navigation, and text streams/grep/Vim. Added 14 contextual teaching widgets, additional quizzes (old answer indexes preserved), and read-only or isolated home-directory labs. Existing simulations remain accessible. Tests cover widget registration and pure models; real VM and browser interaction testing remain outstanding.

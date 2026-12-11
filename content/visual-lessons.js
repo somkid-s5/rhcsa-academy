@@ -189,7 +189,15 @@ window.VISUAL_LESSONS = {
   "1-2": [
     [
       "p",
-      "เมื่อเปิด Terminal เราเห็นหน้าต่างข้อความ แต่ Terminal ไม่ใช่ Bash: Terminal รับการพิมพ์และแสดงผล ส่วน Bash คือ Shell ที่ตีความสิ่งที่พิมพ์และเรียกโปรแกรม"
+      "เครื่อง node1 ที่เราเพิ่งสำรวจในบทแรกยังไม่มี Web Server สมมติเราต้องเข้าไปตรวจ configuration บนเครื่องที่ไม่มี Desktop เราจะทำงานผ่าน Command Line ได้อย่างไร?"
+    ],
+    [
+      "h",
+      "Terminal, Shell และ Command ไม่ใช่สิ่งเดียวกัน"
+    ],
+    [
+      "p",
+      "Terminal คือช่องทางรับส่งข้อความ เช่น หน้าต่าง Terminal บน RHEL หรือ SSH session ส่วน Shell คือโปรแกรมที่อ่านคำสั่ง Bash เป็น Shell หนึ่งชนิด เมื่อพิมพ์ ls Shell จะตีความคำสั่ง หาโปรแกรมที่เหมาะสม และเรียกให้ทำงาน"
     ],
     [
       "v",
@@ -197,101 +205,407 @@ window.VISUAL_LESSONS = {
     ],
     [
       "p",
-      "คำสั่ง ls -l /etc ประกอบด้วยชื่อโปรแกรม ls, option -l ที่ขอรายละเอียด และ argument /etc ที่ระบุเป้าหมาย Shell แปลคำสั่งก่อนเรียกโปรแกรม จากนั้นโปรแกรมขอข้อมูลจาก Kernel"
+      "บางคำสั่งเป็น Shell built-in เช่น cd เพราะต้องเปลี่ยน working directory ของ Shell ที่กำลังใช้งานเอง บางคำสั่งเป็นโปรแกรมภายนอก เช่น /usr/bin/ls และยังมี alias กับ function ที่ Shell ตรวจหาได้ด้วย"
+    ],
+    [
+      "code",
+      "type cd\ntype ls\ncommand -v ls"
+    ],
+    [
+      "p",
+      "type บอกว่าชื่อที่เรียกหมายถึง built-in, alias, function หรือโปรแกรม ส่วน command -v แสดงวิธีที่ Shell จะ resolve ชื่อนั้น ไม่จำเป็นต้องได้ path เสมอไป"
+    ],
+    [
+      "h",
+      "อ่าน Prompt ก่อนพิมพ์คำสั่ง"
+    ],
+    [
+      "widget",
+      "shell-prompt"
+    ],
+    [
+      "p",
+      "Prompt ปรับแต่งได้ เครื่องหมาย $ หรือ # เป็นเพียงธรรมเนียม ไม่ใช่หลักฐานยืนยันสิทธิ์ ใช้ whoami และ id ตรวจตัวตน ใช้ hostname ตรวจเครื่อง และ pwd ตรวจ directory ก่อนแก้ระบบจริง"
     ],
     [
       "v",
       "syntax"
     ],
     [
+      "widget",
+      "shell-words"
+    ],
+    [
+      "p",
+      "Option และ argument เป็นข้อมูลที่ส่งให้โปรแกรมตีความ ไม่ใช่ทุกโปรแกรมใช้ option แบบเดียวกัน Shell แยกคำตามกฎของตัวเอง ช่องว่างในชื่อไฟล์จึงต้อง quote เช่น ls -l 'my report.txt' มิฉะนั้นจะกลายเป็นสอง argument"
+    ],
+    [
+      "h",
+      "Environment Variables และ PATH"
+    ],
+    [
+      "p",
+      "ตัวแปร Shell ใช้เก็บค่า เช่น HOME คือ home directory ของผู้ใช้ ตัวแปรที่ export จะถูกส่งเป็น environment ให้โปรแกรมลูก แต่ไม่ได้แก้ environment ของโปรแกรมแม่หรือ session อื่น"
+    ],
+    [
+      "code",
+      "printf \"%s\\n\" \"$HOME\" \"$PATH\"\nLAB_NAME=node1\nexport LAB_NAME\nbash -c 'printf \"%s\\n\" \"$LAB_NAME\"'"
+    ],
+    [
+      "p",
+      "PATH เป็นรายการ directory คั่นด้วย colon เมื่อเรียกชื่อโปรแกรมที่ไม่ใช่ built-in หรือ alias/function Bash จะค้นตามลำดับใน PATH ชื่อที่มี / จะใช้ path ที่ระบุแทน การพิมพ์ ./check.sh จึงแตกต่างจาก check.sh"
+    ],
+    [
+      "widget",
+      "path-search"
+    ],
+    [
+      "note",
+      "อย่าเพิ่ม . หรือ directory ที่ทุกคนเขียนได้ไว้ต้น PATH ของ root เพราะอาจเรียกโปรแกรมที่ไม่ตั้งใจ ไม่ต้องแก้ PATH ถาวรใน Lab นี้"
+    ],
+    [
+      "h",
+      "ทดลองอ่านข้อมูลผ่าน Shell"
+    ],
+    [
       "play"
     ],
     [
       "p",
-      "ก่อนแก้ระบบจริงให้ตรวจ whoami, hostname และ pwd เพื่อแน่ใจว่าเราใช้บัญชี เครื่อง และตำแหน่งที่ถูกต้อง ถ้า command not found ให้ตรวจชื่อคำสั่งและ PATH ก่อน"
+      "เครื่องมือจำลองเดิมใช้ทดสอบคำสั่งพื้นฐาน แต่ไม่ใช่ Bash จริง ต่อไปลองคำสั่งบน node1 ด้วยบัญชี student"
+    ],
+    [
+      "t",
+      [
+        "คำสั่ง",
+        "สิ่งที่ควรสังเกต"
+      ],
+      [
+        [
+          "whoami; hostname; pwd",
+          "ผู้ใช้ เครื่อง ตำแหน่ง"
+        ],
+        [
+          "type cd; command -v ls",
+          "built-in กับโปรแกรม"
+        ],
+        [
+          "printf '%s\\n' \"$HOME\" \"$PATH\"",
+          "ตัวแปรและลำดับค้นหา"
+        ],
+        [
+          "file /etc/passwd",
+          "ชนิดข้อมูล"
+        ],
+        [
+          "head -n 3 /etc/passwd",
+          "สามบรรทัดแรก"
+        ],
+        [
+          "wc -l /etc/passwd",
+          "จำนวนบรรทัด"
+        ]
+      ]
+    ],
+    [
+      "p",
+      "ถ้าโปรแกรมรันจบ ให้ตรวจ exit status ด้วย echo $? ทันที 0 หมายถึงสำเร็จตาม convention ทั่วไป ค่าที่ไม่ใช่ 0 มีความหมายตามโปรแกรม เช่น grep 1 หมายถึงไม่พบข้อความ ไม่ได้แปลว่าเกิดความผิดพลาดทุกกรณี"
+    ],
+    [
+      "code",
+      "true\necho $?\nfalse\necho $?"
+    ],
+    [
+      "p",
+      "ใช้ Tab เติมชื่อคำสั่งหรือ path, Ctrl+R ค้น history, Ctrl+C ส่ง interrupt ให้ foreground job ใน terminal ปกติ และ Ctrl+L เคลียร์หน้าจอ อย่ารันคำสั่งจาก history โดยไม่ตรวจเนื้อหาก่อน"
+    ],
+    [
+      "widget",
+      "shell-incident"
+    ],
+    [
+      "note",
+      "ทุกคำสั่ง Lab บทนี้อ่านข้อมูลหรือเปลี่ยนตัวแปรเฉพาะ session ไม่ต้อง sudo ค่าจริงอาจต่างจากตัวอย่าง"
     ]
   ],
   "1-3": [
     [
       "p",
-      "Windows มักแสดง C: และ D: แต่ Linux มองไฟล์ที่เข้าถึงได้เป็นต้นไม้เดียว เริ่มต้นที่ / ดิสก์อื่นสามารถถูก mount เข้ามาที่ directory ใด directory หนึ่งได้"
+      "ลองนึกว่าต้องหาไฟล์ config ของ Apache และเก็บสำเนาก่อนแก้ไข Linux ไม่เริ่มจาก drive letter แบบ Windows แต่ใช้ directory tree ที่มี / เป็นจุดเริ่มต้น Filesystem ที่ mount เพิ่มจะปรากฏเป็น directory ในต้นไม้เดียวกัน"
     ],
     [
       "v",
       "tree"
     ],
     [
+      "t",
+      [
+        "Path",
+        "บทบาททั่วไป"
+      ],
+      [
+        [
+          "/etc",
+          "configuration"
+        ],
+        [
+          "/home",
+          "home ของผู้ใช้ทั่วไป"
+        ],
+        [
+          "/root",
+          "home ของ root ไม่ใช่ /"
+        ],
+        [
+          "/var",
+          "ข้อมูลที่เปลี่ยน เช่น log และ application data"
+        ],
+        [
+          "/run",
+          "ข้อมูล runtime ที่มักอยู่บน tmpfs"
+        ],
+        [
+          "/usr",
+          "โปรแกรมและข้อมูลที่ใช้ร่วมกัน"
+        ],
+        [
+          "/boot",
+          "ไฟล์บูต"
+        ],
+        [
+          "/dev",
+          "device nodes"
+        ],
+        [
+          "/proc, /sys",
+          "virtual filesystem สำหรับข้อมูล kernel/process/device"
+        ],
+        [
+          "/tmp",
+          "ไฟล์ชั่วคราว นโยบายล้างขึ้นกับระบบ"
+        ]
+      ]
+    ],
+    [
       "p",
-      "ชื่อไฟล์เป็นทางเข้าถึง inode ซึ่งเก็บ metadata และอ้างถึงข้อมูลจริง Hard link เป็นอีกชื่อของ inode เดียวกัน ส่วน symbolic link เก็บ path ไปยังเป้าหมาย ดังนั้นเมื่อเปลี่ยนชื่อหรือลบเป้าหมาย symlink อาจใช้ไม่ได้"
+      "Absolute path เริ่มด้วย / จึงอ้างถึงตำแหน่งจาก root ส่วน relative path เริ่มจาก current working directory เช่น ../notes.txt หมายถึงไฟล์ notes.txt ใน directory แม่ . คือ directory ปัจจุบัน และ .. คือ directory แม่ ~ ถูก Shell ขยายเป็น home directory ในบริบทที่รองรับ"
+    ],
+    [
+      "widget",
+      "path-navigate"
+    ],
+    [
+      "h",
+      "ไฟล์หนึ่งไฟล์มีชื่อได้หลายชื่อ"
+    ],
+    [
+      "p",
+      "Directory entry เชื่อมชื่อไปยัง inode ภายใน filesystem inode เก็บ metadata เช่น ownership, permission และข้อมูลที่จำเป็นสำหรับเข้าถึงเนื้อหา ชื่อไฟล์ไม่ได้เก็บอยู่ใน inode โดยทั่วไป inode number มีความหมายภายใน filesystem นั้นเท่านั้น"
+    ],
+    [
+      "widget",
+      "inode-life"
+    ],
+    [
+      "p",
+      "Hard link คือ directory entry อีกชื่อที่อ้าง inode เดียวกัน ดังนั้นแก้เนื้อหาผ่านชื่อหนึ่ง ชื่ออื่นก็เห็นข้อมูลเดียวกัน Hard link ข้าม filesystem ไม่ได้ และผู้ใช้ทั่วไปไม่สร้าง hard link ของ directory ส่วน symbolic link มี inode ของตัวเองและเก็บ path ของเป้าหมาย"
     ],
     [
       "play"
     ],
     [
+      "p",
+      "การลบชื่อไฟล์ด้วย rm เป็นการ unlink เมื่อ link count เป็นศูนย์และไม่มี process ถือ file reference อยู่ ระบบจึงสามารถคืนพื้นที่ได้ ถ้าไฟล์ log ถูกลบขณะ process ยังเปิดอยู่ df อาจยังไม่ลดลง"
+    ],
+    [
+      "widget",
+      "ls-fields"
+    ],
+    [
+      "h",
+      "เลือกคำสั่งให้ตรงกับสิ่งที่ต้องการทำ"
+    ],
+    [
       "t",
       [
-        "ตำแหน่ง",
-        "ใช้ทำอะไร"
+        "งาน",
+        "คำสั่งตัวอย่าง"
       ],
       [
         [
-          "/etc",
-          "ไฟล์ตั้งค่าระบบ"
+          "สร้าง directory",
+          "mkdir -p reports/2026"
         ],
         [
-          "/var/log",
-          "Log (ขึ้นกับการตั้งค่า)"
+          "คัดลอกไฟล์",
+          "cp original copy"
         ],
         [
-          "/home",
-          "ข้อมูลผู้ใช้"
+          "ย้ายหรือเปลี่ยนชื่อ",
+          "mv copy renamed"
         ],
         [
-          "/dev",
-          "อุปกรณ์ที่ระบบเปิดให้เข้าถึง"
+          "อ่าน metadata",
+          "stat original"
+        ],
+        [
+          "ดู inode และ link count",
+          "ls -li"
+        ],
+        [
+          "สร้าง hard link",
+          "ln original hard"
+        ],
+        [
+          "สร้าง symlink",
+          "ln -s original soft"
         ]
       ]
+    ],
+    [
+      "note",
+      "cp อาจเขียนทับปลายทาง mv ข้าม filesystem อาจเป็นการ copy แล้วลบต้นทาง rm ไม่ใช่การส่งเข้า Recycle Bin ทดลองเฉพาะ directory ใหม่ที่สร้างขึ้นเอง"
+    ],
+    [
+      "h",
+      "Guided Lab — พิสูจน์ด้วย inode"
+    ],
+    [
+      "p",
+      "สร้างพื้นที่ทดสอบใหม่ด้วย mktemp -d เพื่อให้ไม่ชนไฟล์เดิม เรียกคำสั่งทีละบรรทัดใน Shell เดียวกัน ถ้าสร้าง directory ไม่สำเร็จให้หยุดก่อนทำขั้นต่อไป"
+    ],
+    [
+      "code",
+      "lab=$(mktemp -d \"$HOME/academy-links.XXXXXX\")\nprintf \"%s\\n\" \"$lab\"\ncd \"$lab\""
+    ],
+    [
+      "code",
+      "printf 'hello\\n' > original\nln original hard\nln -s original soft\nls -li\nstat original hard soft"
+    ],
+    [
+      "p",
+      "สังเกต original กับ hard มี inode เดียวกัน และ link count เท่ากับ 2 ส่วน soft มี inode ต่างกัน ลองเปลี่ยนเนื้อหาผ่าน hard แล้วอ่านจาก original"
+    ],
+    [
+      "code",
+      "printf 'changed\\n' >> hard\ncat original\nrm -- original\ncat hard\ncat soft\nls -li"
+    ],
+    [
+      "p",
+      "ผลที่ควรได้: hard ยังมี hello และ changed แต่ soft ชี้ไปยังชื่อ original ที่ไม่อยู่แล้ว ไม่ต้องลบ directory ทดสอบจนกว่าจะตรวจเนื้อหาครบ หากต้องเก็บหลักฐานให้จด inode จาก VM ของตัวเอง"
+    ],
+    [
+      "note",
+      "คำสั่งเหล่านี้สร้างและแก้เฉพาะไฟล์ทดลองภายใน directory ใหม่ ไม่ใช้ rm -rf หรือแก้ /etc จริง"
     ]
   ],
   "1-4": [
     [
       "p",
-      "System Administrator ไม่จำเป็นต้องจำทุก option แต่ต้องรู้วิธีหาคำตอบแม้ Server ไม่มี Internet คู่มือ man จัดตามประเภท เช่น section 1 สำหรับคำสั่งทั่วไป และ section 5 สำหรับรูปแบบไฟล์"
+      "ในห้องสอบปฏิบัติหรือ Server ที่ไม่มี Internet สิ่งที่ช่วยชีวิตเราไม่ใช่การจำคำสั่งได้ทุก option แต่คือรู้ว่าจะค้นคู่มือจากที่ไหน และอ่านแล้วนำมาทดลองได้อย่างปลอดภัย"
+    ],
+    [
+      "h",
+      "เลือกคู่มือตามคำถาม"
     ],
     [
       "t",
       [
         "สิ่งที่ต้องการ",
-        "คำสั่ง"
+        "เริ่มจาก"
       ],
       [
         [
-          "วิธีเปลี่ยน password",
-          "man 1 passwd"
+          "รู้ชื่อคำสั่งแล้ว อยากดู option",
+          "command --help"
         ],
         [
-          "ความหมายของแต่ละช่องในไฟล์บัญชี",
-          "man 5 passwd"
+          "รู้ชื่อคำสั่ง อยากอ่านรายละเอียด",
+          "man 1 command"
         ],
         [
-          "ค้นคู่มือจาก keyword",
-          "man -k password"
+          "อยากรู้รูปแบบ config",
+          "man 5 filename"
         ],
         [
-          "ออกจากคู่มือ",
-          "q"
+          "อยากอ่านคู่มือ admin command",
+          "man 8 command"
+        ],
+        [
+          "ไม่รู้ชื่อคำสั่ง แต่รู้ keyword",
+          "man -k keyword หรือ apropos keyword"
+        ],
+        [
+          "Shell built-in",
+          "help cd หรือ help export"
+        ],
+        [
+          "ตัวอย่างจาก package",
+          "/usr/share/doc และ rpm -qd package"
         ]
       ]
     ],
     [
       "p",
-      "ลองอ่าน synopsis แล้วแยกว่าอะไรเป็น option อะไรเป็น argument วงเล็บเหลี่ยมใน synopsis มักหมายถึงส่วนที่เลือกใส่ได้ ไม่ใช่ตัวอักษรที่ต้องพิมพ์จริง"
+      "man เป็นตัวอ่านคู่มือที่ติดตั้งในเครื่อง ไม่ใช่เว็บออนไลน์ section 1 คือ user commands, 5 คือ file formats, 8 คือ system administration commands เลขอื่นก็มีหน้าที่เฉพาะ เช่น 2 เป็น system calls บาง package อาจไม่มีคู่มือหรือติดตั้งเอกสารไม่ครบ"
+    ],
+    [
+      "widget",
+      "man-sections"
+    ],
+    [
+      "h",
+      "อ่าน SYNOPSIS ให้เป็น"
+    ],
+    [
+      "p",
+      "SYNOPSIS เป็นรูปแบบย่อของวิธีเรียกคำสั่ง [OPTION] มักหมายถึงส่วนที่เลือกใส่ได้ เครื่องหมาย ... หมายถึงอาจมีหลายค่า ให้ดูคำอธิบายของคำสั่งนั้นก่อนนำไปใช้จริง ไม่ต้องพิมพ์วงเล็บเหลี่ยมหรือคำว่า FILE ตามตัวอักษร"
+    ],
+    [
+      "widget",
+      "synopsis"
+    ],
+    [
+      "p",
+      "ใน man ใช้ /keyword เพื่อค้นในหน้าปัจจุบัน n ไปผลถัดไป N ย้อนผลก่อนหน้า และ q ออก หากมี pager ที่แตกต่างกันปุ่มอาจไม่เหมือนกัน man -k ต้องอาศัยฐานข้อมูลคู่มือ; ถ้าค้นไม่เจออาจเป็นเพราะไม่ได้ติดตั้ง man page หรือ index ยังไม่พร้อม"
+    ],
+    [
+      "h",
+      "Guided Lab — หาคำตอบโดยไม่ใช้เว็บ"
+    ],
+    [
+      "p",
+      "โจทย์แรก: ต้องการรู้ว่า /etc/passwd แต่ละช่องแปลว่าอะไร ให้เปิด section 5 แล้วค้น DESCRIPTION โจทย์ที่สอง: ต้องการรู้ว่า passwd ทำหน้าที่อะไร ให้เปิด section 1 แล้วเปรียบเทียบ NAME และ SYNOPSIS"
+    ],
+    [
+      "code",
+      "man 5 passwd\nman 1 passwd"
+    ],
+    [
+      "p",
+      "กด q เพื่อออกจากแต่ละหน้า จากนั้นลองหาเครื่องมือจาก keyword และดูเอกสารที่มากับ package ที่ติดตั้ง"
+    ],
+    [
+      "code",
+      "man -k password\nhelp cd\nrpm -qd bash\nls /usr/share/doc"
+    ],
+    [
+      "widget",
+      "help-incident"
+    ],
+    [
+      "note",
+      "ถ้า man หรือคู่มือบางหน้าไม่มีใน Minimal Install ให้จดข้อจำกัดไว้ ไม่ติดตั้ง package หรือเปลี่ยน repo บนระบบงานจริงโดยไม่ได้รับอนุญาต"
     ]
   ],
   "1-5": [
     [
       "p",
-      "สมมติ log มีหนึ่งหมื่นบรรทัด เราไม่จำเป็นต้องเปิดอ่านทีละบรรทัด โปรแกรม Unix มักรับข้อมูลผ่าน stdin และส่งผลปกติผ่าน stdout ส่วนข้อผิดพลาดส่งผ่าน stderr"
+      "สมมติเธอต้องตรวจ application log ที่มีหลายพันบรรทัด อยากแยกเฉพาะ ERROR เก็บผลไว้ให้เพื่อนร่วมทีม และแก้ config ตัวอย่างหนึ่งไฟล์ เราสามารถทำงานทั้งหมดนี้ผ่านเครื่องมืออ่านข้อความของ Linux"
+    ],
+    [
+      "h",
+      "ข้อมูลไหลเข้าและออกจากโปรแกรมอย่างไร"
     ],
     [
       "v",
@@ -299,7 +613,15 @@ window.VISUAL_LESSONS = {
     ],
     [
       "p",
-      "Pipe เชื่อม stdout ของคำสั่งหนึ่งเป็น stdin ของคำสั่งถัดไป ส่วน > เปลี่ยนปลายทางเป็นไฟล์และเขียนทับ >> ต่อท้ายไฟล์เดิม การ redirect stderr ใช้หมายเลข 2"
+      "โปรแกรมที่รันผ่าน Shell มักมี file descriptors 0 (stdin), 1 (stdout), 2 (stderr) โดยปกติ stdout กับ stderr ไปที่ Terminal แต่เป็น stream คนละช่อง Pipe | เชื่อม stdout จากคำสั่งด้านซ้ายไปยัง stdin ด้านขวา ไม่ส่ง stderr โดยอัตโนมัติ"
+    ],
+    [
+      "widget",
+      "stream-lab"
+    ],
+    [
+      "p",
+      "Redirection ถูกจัดการโดย Shell ก่อนโปรแกรมทำงาน > เปิดไฟล์เพื่อเขียนทับ ส่วน >> เปิดเพื่อเขียนต่อท้าย 2> เปลี่ยนปลายทาง stderr คำสั่ง &> ใน Bash รวม stdout/stderr ไปที่ไฟล์เดียวกัน"
     ],
     [
       "play"
@@ -307,31 +629,119 @@ window.VISUAL_LESSONS = {
     [
       "t",
       [
-        "สัญลักษณ์",
+        "รูปแบบ Bash",
         "ผล"
       ],
       [
         [
-          "|",
-          "ส่ง stdout ต่อ"
+          "cmd > out.txt",
+          "stdout ลงไฟล์แบบเขียนทับ"
         ],
         [
-          ">",
-          "เขียนทับไฟล์"
+          "cmd >> out.txt",
+          "stdout ต่อท้าย"
         ],
         [
-          ">>",
-          "ต่อท้ายไฟล์"
+          "cmd 2> errors.txt",
+          "stderr ลงไฟล์"
         ],
         [
-          "2>",
-          "ส่ง stderr ไปไฟล์"
+          "cmd > all.txt 2>&1",
+          "ทั้งสอง stream ไปไฟล์เดียว"
+        ],
+        [
+          "cmd 2>&1 > out.txt",
+          "stderr ยังชี้ปลายทาง stdout เดิม"
+        ],
+        [
+          "cmd | grep ERROR",
+          "stdout เป็น input ของ grep"
+        ],
+        [
+          "cmd | tee out.txt",
+          "แสดง stdout และบันทึกไฟล์"
         ]
       ]
     ],
     [
       "note",
-      "อย่าทดลอง > กับไฟล์ตั้งค่าจริง เพราะอาจทำให้เนื้อหาเดิมหาย"
+      "ลำดับ redirection มีผล 2>&1 ทำสำเนาปลายทางปัจจุบันของ stdout ไม่ใช่ผูกตามการเปลี่ยนแปลงในภายหลัง อย่าทิ้ง stderr ลง /dev/null ก่อนอ่านเมื่อกำลังแก้ incident"
+    ],
+    [
+      "h",
+      "grep: ค้นข้อมูลตาม pattern"
+    ],
+    [
+      "p",
+      "grep พิมพ์บรรทัดที่ตรงกับ pattern โดยปกติสนตัวพิมพ์เล็กใหญ่ -i ไม่สน case, -n เพิ่มเลขบรรทัด, -v กลับเงื่อนไข, -E ใช้ extended regular expression และ -F มอง pattern เป็นข้อความ literal"
+    ],
+    [
+      "widget",
+      "grep-play"
+    ],
+    [
+      "p",
+      "Regex เช่น ^ERROR หมายถึง ERROR ที่ต้นบรรทัด ส่วน ERROR|WARN เมื่อใช้ grep -E หมายถึงอย่างใดอย่างหนึ่ง ควร quote pattern ให้ Shell ไม่ตีความ | หรือ * ก่อนส่งเข้า grep"
+    ],
+    [
+      "code",
+      "grep -n 'ERROR' app.log\ngrep -Ei '^(ERROR|WARN)' app.log\ngrep -F 'app.conf' app.log"
+    ],
+    [
+      "p",
+      "ตัวอย่างคำสั่งนี้ต้องมี app.log ก่อน ใน Lab ด้านล่างเราจะสร้างไฟล์จำลองเอง grep exit 0 เมื่อพบ match, 1 เมื่อไม่พบ และ 2 เมื่อเกิด error ตาม GNU grep โดยทั่วไป"
+    ],
+    [
+      "h",
+      "อ่านและแก้ไฟล์ด้วย Vim"
+    ],
+    [
+      "p",
+      "Vim ทำงานแบบ modal editor เปิดไฟล์มาจะอยู่ Normal mode โดยทั่วไป พิมพ์ i เพื่อเข้า Insert mode แล้วใส่ข้อความ กด Esc กลับ Normal mode จากนั้น :wq บันทึกและออก หรือ :q! ออกโดยไม่บันทึกการเปลี่ยนแปลง"
+    ],
+    [
+      "widget",
+      "vim-modes"
+    ],
+    [
+      "p",
+      "ถ้า nano ติดตั้งอยู่ สามารถใช้ nano สำหรับแก้ไฟล์เบื้องต้นได้ Ctrl+O แล้ว Enter บันทึก Ctrl+X ออก แต่ควรฝึก Vim ด้วย เพราะอาจไม่มี nano ในบาง environment ตรวจ command -v vim และ command -v nano ก่อน"
+    ],
+    [
+      "h",
+      "Guided Lab — ทำงานกับ log จำลอง"
+    ],
+    [
+      "p",
+      "สร้าง directory ใหม่ด้วย mktemp -d ภายใน home ของเธอ แล้ว cd เข้าไป ตรวจ pwd ก่อนสร้างไฟล์ หยุดหากขั้นใดไม่สำเร็จ"
+    ],
+    [
+      "code",
+      "lab=$(mktemp -d \"$HOME/academy-text.XXXXXX\")\nprintf \"%s\\n\" \"$lab\"\ncd \"$lab\""
+    ],
+    [
+      "code",
+      "printf 'INFO started\\nWARN disk usage\\nERROR connection\\ninfo recovered\\n' > app.log\ngrep -n 'ERROR' app.log\ngrep -Ei '^(ERROR|WARN)' app.log | tee issues.txt\ncat issues.txt\nwc -l issues.txt"
+    ],
+    [
+      "p",
+      "issues.txt ควรมี 2 บรรทัด WARN และ ERROR ลอง append ข้อความเพิ่มด้วย >> แล้วอ่านซ้ำ ทดสอบ stdout/stderr แยกกันด้วยชื่อไฟล์ที่ไม่มีอยู่ใน directory ทดลอง"
+    ],
+    [
+      "code",
+      "printf 'INFO test finished\\n' >> app.log\ncat app.log missing.txt > result.txt 2> errors.txt\ncat result.txt\ncat errors.txt"
+    ],
+    [
+      "p",
+      "จากนั้นสร้าง notes.txt ด้วย vim notes.txt กด i พิมพ์ข้อความ กด Esc พิมพ์ :wq แล้ว Enter ตรวจด้วย cat notes.txt หากไม่มี Vim ให้ใช้ editor ที่ติดตั้งและฝึก Vim ใน VM ที่พร้อมภายหลัง"
+    ],
+    [
+      "widget",
+      "redirect-incident"
+    ],
+    [
+      "note",
+      "ตัวอย่างทั้งหมดอยู่ใน directory ทดลอง ไม่แก้ log หรือ config ของระบบจริง อย่าคัดลอกคำสั่ง redirection ไปใช้กับไฟล์ production โดยไม่ตรวจปลายทาง"
     ]
   ],
   "1-6": [
