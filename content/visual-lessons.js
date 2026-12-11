@@ -110,7 +110,7 @@ window.VISUAL_LESSONS = {
     ],
     [
       "p",
-      "CPU 4 cores หมายถึงทรัพยากรประมวลผล 4 logical CPUs หากคำสั่งรายงาน 4 CPUs ยังต้องดู topology เพิ่มเติม เพราะ logical CPU ไม่จำเป็นต้องเท่ากับ physical core จริง โดยเฉพาะใน VM เราเห็น vCPU ที่ hypervisor จัดให้"
+      "ถ้า lscpu รายงาน CPU(s): 4 แสดงว่าระบบเห็น logical CPU 4 ตัว ไม่ได้หมายความว่ามี physical core 4 ตัวเสมอไป เพราะแต่ละ core อาจมีหลาย hardware threads และใน VM ตัวเลขนี้คือ vCPU ที่ hypervisor จัดให้"
     ],
     [
       "p",
