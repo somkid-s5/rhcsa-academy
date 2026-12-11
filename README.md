@@ -48,3 +48,7 @@ Concept-first lessons for all 35 modules: scenarios, system maps, explanations, 
 ## V6 Intelligent Visual Preview
 
 All 35 Beginner lessons now use individually ordered narrative blocks with optional SVG diagrams, annotated examples, comparison tables and existing simulations embedded where useful. The LVM visualization is reused from the Space prototype with keyboard/click details. The original lessons, labs, quizzes, rapid mode and progress storage remain intact. SVG artwork is embedded in content/visuals.js; the LVM source is also available under assets/diagrams. This is a preview; browser interaction and RHEL 10 lab validation remain separate requirements.
+
+### V7 incremental chapter upgrade — Chapter 1 (Getting Started With RHEL)
+
+The first RH124 chapter now has an extended beginner narrative, corrected user-space/kernel diagram, six contextual interactive teaching components (OS versus kernel, read-request walkthrough, RAM/cache model, annotated free output, guided read-only inspection, incident), and seven quiz questions. Original quiz index 0 retained. The rest of the 35-module curriculum stays at V6. Sample outputs are illustrative; actual RHEL 10 VM execution and browser E2E validation remain outstanding.

@@ -21,6 +21,7 @@ jobs:
       - name: Validate content
         run: |
           node --check src/app.js
+          node --check src/deep-learning.js
           node --check src/playgrounds.js
           node --check content/visual-lessons.js
           node --check content/visuals.js
