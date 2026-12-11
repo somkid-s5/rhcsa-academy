@@ -40,3 +40,7 @@ Official Pages guide: https://docs.github.com/en/pages/getting-started-with-gith
 - `node --check` on lesson data and application JavaScript; `bash -n` on verification script: passed.
 - Chromium inline HTML smoke test: 35 × 4 views, restored SVG image decode, permission/LVM/subnet/service/security and quiz interactions, mobile width: passed, no page errors. The browser disallowed navigation to local HTTP and file URLs (`ERR_BLOCKED_BY_ADMINISTRATOR`), so the inline test used an in-memory storage substitute. Real origin storage, download/import persistence and the deployment URL were not verified. The complete `tests/smoke.py` is supplied for testing on a normal machine.
 - No RHEL VM available for validation. This validation was performed before repository publication. GitHub Pages deployment and live URL still require verification.
+
+## V5 Visual Preview
+
+Concept-first lessons for all 35 modules: scenarios, system maps, explanations, command context and troubleshooting. Existing playgrounds are embedded in Beginner Learn views. IBM Plex Sans Thai and JetBrains Mono load via Google Fonts with fallbacks. V4 progress keys remain unchanged. Real RHEL 10 lab verification and pedagogy review remain outstanding.
