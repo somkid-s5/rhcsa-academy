@@ -22,6 +22,8 @@ jobs:
         run: |
           node --check src/app.js
           node --check src/playgrounds.js
+          node --check content/visual-lessons.js
+          node --check content/visuals.js
           node tests/content-check.cjs
           bash -n scripts/verify-ex200-labs.sh
       - name: Prepare static files

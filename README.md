@@ -44,3 +44,7 @@ Official Pages guide: https://docs.github.com/en/pages/getting-started-with-gith
 ## V5 Visual Preview
 
 Concept-first lessons for all 35 modules: scenarios, system maps, explanations, command context and troubleshooting. Existing playgrounds are embedded in Beginner Learn views. IBM Plex Sans Thai and JetBrains Mono load via Google Fonts with fallbacks. V4 progress keys remain unchanged. Real RHEL 10 lab verification and pedagogy review remain outstanding.
+
+## V6 Intelligent Visual Preview
+
+All 35 Beginner lessons now use individually ordered narrative blocks with optional SVG diagrams, annotated examples, comparison tables and existing simulations embedded where useful. The LVM visualization is reused from the Space prototype with keyboard/click details. The original lessons, labs, quizzes, rapid mode and progress storage remain intact. SVG artwork is embedded in content/visuals.js; the LVM source is also available under assets/diagrams. This is a preview; browser interaction and RHEL 10 lab validation remain separate requirements.
