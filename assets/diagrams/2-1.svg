@@ -1,0 +1,61 @@
+<svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+ </marker>
+ <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+ </marker>
+ <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+ </marker>
+ </defs>
+ <!-- Group 1: Script File Boundary -->
+ <rect x="20" y="20" width="260" height="225" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6,4"/>
+ <text x="35" y="44" fill="#38bdf8" font-size="13" font-weight="bold">📄 1. ไฟล์สคริปต์ (simple_loop.sh)</text>
+ <rect x="35" y="58" width="230" height="44" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1.5"/>
+ <text x="48" y="77" fill="#7dd3fc" font-size="12" font-weight="bold">#!/bin/bash (Shebang)</text>
+ <text x="48" y="94" fill="#94a3b8" font-size="11">ระบุตัวแปลคำสั่ง (Interpreter)</text>
+
+ <rect x="35" y="112" width="230" height="58" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+ <text x="48" y="131" fill="#e2e8f0" font-size="12" font-weight="bold">for host in rocky1 rocky2; do</text>
+ <text x="58" y="148" fill="#a5f3fc" font-size="11">ping -c 1 $host</text>
+ <text x="48" y="163" fill="#e2e8f0" font-size="12" font-weight="bold">done</text>
+
+ <rect x="35" y="182" width="230" height="46" rx="6" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+ <text x="48" y="202" fill="#86efac" font-size="12" font-weight="bold">chmod +x simple_loop.sh</text>
+ <text x="48" y="219" fill="#bbf7d0" font-size="11">เปิดสิทธิ์ Execute ก่อนสั่ง ./script</text>
+
+ <!-- Connector 1 -> 2 -->
+ <line x1="280" y1="130" x2="345" y2="130" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr1)"/>
+ <text x="288" y="120" fill="#7dd3fc" font-size="11">./script.sh</text>
+
+ <!-- Group 2: Bash Interpreter Execution -->
+ <rect x="350" y="35" width="220" height="190" rx="12" fill="#271c38" stroke="#a855f7" stroke-width="2"/>
+ <text x="368" y="60" fill="#d8b4fe" font-size="13" font-weight="bold">⚙️ 2. Bash Subshell</text>
+ <rect x="368" y="75" width="184" height="56" rx="6" fill="#130d1d" stroke="#9333ea" stroke-width="1.5"/>
+ <text x="380" y="96" fill="#f3e8ff" font-size="12" font-weight="bold">แปลคำสั่งทีละบรรทัด</text>
+ <text x="380" y="114" fill="#cbd5e1" font-size="11">ส่งคำสั่งให้ Linux Kernel รัน</text>
+
+ <rect x="368" y="145" width="184" height="62" rx="6" fill="#130d1d" stroke="#f59e0b" stroke-width="1.5"/>
+ <text x="380" y="166" fill="#fcd34d" font-size="12" font-weight="bold">เก็บค่า Exit Code ($?)</text>
+ <text x="380" y="184" fill="#cbd5e1" font-size="11">ช่วงค่า 0 ถึง 255 ทุกคำสั่ง</text>
+ <text x="380" y="199" fill="#94a3b8" font-size="10.5">ใช้ร่วมกับ if [ $? -eq 0 ]</text>
+
+ <!-- Connectors 2 -> 3 -->
+ <line x1="570" y1="95" x2="635" y2="75" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr-green)"/>
+ <text x="580" y="74" fill="#4ade80" font-size="11" font-weight="bold">$? = 0</text>
+ <line x1="570" y1="165" x2="635" y2="185" stroke="#ef4444" stroke-width="2.5" marker-end="url(#arr-red)"/>
+ <text x="576" y="194" fill="#f87171" font-size="11" font-weight="bold">$? = 1..255</text>
+
+ <!-- Group 3: Outcome -->
+ <rect x="640" y="30" width="200" height="85" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+ <text x="655" y="55" fill="#4ade80" font-size="13" font-weight="bold">✅ สำเร็จ (Success)</text>
+ <text x="655" y="75" fill="#dcfce7" font-size="11.5">คำสั่งทำงานสมบูรณ์ไม่มี Error</text>
+ <text x="655" y="94" fill="#86efac" font-size="11">เช่น ping ถึงปลายทางสำเร็จ</text>
+
+ <rect x="640" y="145" width="200" height="85" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+ <text x="655" y="170" fill="#f87171" font-size="13" font-weight="bold">❌ ล้มเหลว (Error)</text>
+ <text x="655" y="190" fill="#fee2e2" font-size="11.5">เกิดข้อผิดพลาด / ไม่พบไฟล์</text>
+ <text x="655" y="209" fill="#fca5a5" font-size="11">เช่น Host unreachable (Code 1/2)</text>
+ </svg>

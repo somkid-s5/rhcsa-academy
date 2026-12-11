@@ -1,0 +1,46 @@
+<svg viewBox="0 0 860 245" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <marker id="arr-b4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+ </marker>
+ </defs>
+ <!-- Step 1: tar + bzip2 -->
+ <rect x="20" y="20" width="275" height="205" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+ <text x="35" y="45" fill="#38bdf8" font-size="13.5" font-weight="bold">📦 1. Archive &amp; Compress (rocky1)</text>
+ <rect x="35" y="60" width="245" height="68" rx="6" fill="#0f172a" stroke="#0284c7"/>
+ <text x="45" y="80" fill="#7dd3fc" font-size="11.5" font-weight="bold">tar = รวมไฟล์ | bzip2 (-j) = บีบอัด</text>
+ <text x="45" y="99" fill="#fef08a" font-size="11" font-family="Consolas">tar -cjvf /tmp/home.tar.bz2 /home</text>
+ <text x="45" y="117" fill="#94a3b8" font-size="10.5">-c: สร้าง, -j: bzip2, -v: แสดงผล, -f: ชื่อไฟล์</text>
+
+ <rect x="35" y="138" width="245" height="72" rx="6" fill="#2e1a12" stroke="#f59e0b"/>
+ <text x="45" y="158" fill="#fbbf24" font-size="11" font-weight="bold">⚠️ ข้อควรระวังสำคัญ:</text>
+ <text x="45" y="175" fill="#fde68a" font-size="10.5">• อย่าเซฟไฟล์ปลายทางไว้ในโฟลเดอร์ที่กำลังบีบอัด</text>
+ <text x="45" y="192" fill="#fde68a" font-size="10.5">• ต้องติดตั้งแพ็กเกจ bzip2 ทั้งต้นทางและปลายทาง</text>
+
+ <line x1="295" y1="120" x2="345" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-b4)"/>
+
+ <!-- Step 2: Transfer -->
+ <rect x="350" y="20" width="260" height="205" rx="12" fill="#182b24" stroke="#22c55e" stroke-width="2"/>
+ <text x="365" y="45" fill="#4ade80" font-size="13.5" font-weight="bold">🚀 2. โอนย้ายผ่าน SSH (Port 22)</text>
+ <rect x="365" y="60" width="230" height="65" rx="6" fill="#08140f" stroke="#16a34a"/>
+ <text x="375" y="79" fill="#86efac" font-size="11.5" font-weight="bold">scp (Secure Copy)</text>
+ <text x="375" y="96" fill="#e2e8f0" font-size="10.5">คัดลอกทั้งไฟล์ตรงๆ ผ่าน SSH</text>
+ <text x="375" y="113" fill="#a5f3fc" font-size="10" font-family="Consolas">scp file student@rocky2:/var/tmp/</text>
+
+ <rect x="365" y="136" width="230" height="74" rx="6" fill="#08140f" stroke="#a855f7"/>
+ <text x="375" y="155" fill="#d8b4fe" font-size="11.5" font-weight="bold">rsync -avP (Smart Sync)</text>
+ <text x="375" y="172" fill="#e2e8f0" font-size="10.5">ส่งเฉพาะส่วนที่เปลี่ยนแปลง (Delta)</text>
+ <text x="375" y="189" fill="#fca5a5" font-size="10">ต้องติดตั้ง rsync ทั้ง 2 เครื่อง</text>
+
+ <line x1="610" y1="120" x2="655" y2="120" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr-b4)"/>
+
+ <!-- Step 3: Extract -->
+ <rect x="660" y="20" width="180" height="205" rx="12" fill="#231c35" stroke="#a855f7" stroke-width="2"/>
+ <text x="674" y="45" fill="#d8b4fe" font-size="13.5" font-weight="bold">📂 3. Extract (rocky2)</text>
+ <rect x="674" y="62" width="152" height="146" rx="6" fill="#0e0a17" stroke="#9333ea"/>
+ <text x="684" y="84" fill="#f3e8ff" font-size="11" font-weight="bold">ดูรายการในไฟล์ก่อน:</text>
+ <text x="684" y="102" fill="#7dd3fc" font-size="10.5" font-family="Consolas">tar -tf home.tar.bz2</text>
+ <text x="684" y="130" fill="#f3e8ff" font-size="11" font-weight="bold">แตกไฟล์ลงปลายทาง:</text>
+ <text x="684" y="148" fill="#4ade80" font-size="10.5" font-family="Consolas">tar -xjvf home.tar.bz2</text>
+ <text x="684" y="172" fill="#94a3b8" font-size="10.5">-x = Extract (แตกไฟล์)</text>
+ </svg>

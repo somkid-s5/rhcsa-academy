@@ -1,0 +1,59 @@
+<svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <marker id="arr-b3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+ </marker>
+ <marker id="arr-g3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+ </marker>
+ </defs>
+ <!-- Client Node -->
+ <rect x="20" y="18" width="380" height="242" rx="12" fill="#172033" stroke="#38bdf8" stroke-width="2"/>
+ <text x="35" y="42" fill="#38bdf8" font-size="13.5" font-weight="bold">🖥️ เครื่องต้นทาง (rocky2 - Client)</text>
+
+ <rect x="35" y="56" width="160" height="52" rx="6" fill="#0f172a" stroke="#64748b"/>
+ <text x="45" y="76" fill="#f8fafc" font-size="11.5" font-weight="bold">Kernel / Services / logger</text>
+ <text x="45" y="94" fill="#94a3b8" font-size="10.5">Facility.Severity (0=emerg..7=debug)</text>
+
+ <line x1="115" y1="108" x2="115" y2="132" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-b3)"/>
+
+ <!-- journald -->
+ <rect x="35" y="136" width="165" height="108" rx="6" fill="#261938" stroke="#a855f7" stroke-width="1.5"/>
+ <text x="45" y="156" fill="#d8b4fe" font-size="12" font-weight="bold">systemd-journald</text>
+ <text x="45" y="174" fill="#e2e8f0" font-size="10.5">• เก็บแบบ Binary ค้นหาเร็ว</text>
+ <text x="45" y="191" fill="#7dd3fc" font-size="10.5">• /run/log/journal/ (ล้างเมื่อรีบูต)</text>
+ <text x="45" y="208" fill="#fde047" font-size="10.5">• ดูด้วย: journalctl -p 0..4</text>
+
+ <line x1="200" y1="185" x2="222" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-b3)"/>
+
+ <!-- rsyslog -->
+ <rect x="226" y="110" width="160" height="134" rx="6" fill="#0f291e" stroke="#22c55e" stroke-width="1.5"/>
+ <text x="236" y="130" fill="#4ade80" font-size="12" font-weight="bold">rsyslogd Service</text>
+ <text x="236" y="148" fill="#e2e8f0" font-size="10.5">• เขียน Text Logs ถาวรลงดิสก์</text>
+ <text x="236" y="165" fill="#7dd3fc" font-size="10.5">• /var/log/messages</text>
+ <text x="236" y="182" fill="#7dd3fc" font-size="10.5">• /var/log/secure</text>
+ <text x="236" y="202" fill="#fca5a5" font-size="10.5" font-weight="bold">กฎส่งต่อใน /etc/rsyslog.conf:</text>
+ <text x="236" y="219" fill="#fef08a" font-size="11" font-family="Consolas">*.* @@rocky1:514</text>
+
+ <!-- Network Arrow -->
+ <line x1="400" y1="175" x2="485" y2="175" stroke="#22c55e" stroke-width="3" marker-end="url(#arr-g3)"/>
+ <rect x="406" y="134" width="76" height="34" rx="4" fill="#052e16" stroke="#22c55e"/>
+ <text x="413" y="149" fill="#4ade80" font-size="10.5" font-weight="bold">TCP / 514</text>
+ <text x="413" y="162" fill="#bbf7d0" font-size="9.5">@@ = TCP</text>
+
+ <!-- Central Log Server -->
+ <rect x="490" y="18" width="350" height="242" rx="12" fill="#1e1b2e" stroke="#f59e0b" stroke-width="2"/>
+ <text x="505" y="42" fill="#fbbf24" font-size="13.5" font-weight="bold">🗄️ เครื่องปลายทาง (rocky1 - Log Server &amp; NTP)</text>
+
+ <rect x="505" y="58" width="320" height="92" rx="6" fill="#0f172a" stroke="#f59e0b"/>
+ <text x="516" y="78" fill="#fcd34d" font-size="12" font-weight="bold">1. เปิดรับ Remote Syslog (imtcp)</text>
+ <text x="516" y="96" fill="#e2e8f0" font-size="11">• เปิดรับพอร์ต TCP 514 ใน /etc/rsyslog.conf</text>
+ <text x="516" y="113" fill="#e2e8f0" font-size="11">• เปิด Firewall: firewall-cmd --add-port=514/tcp</text>
+ <text x="516" y="130" fill="#86efac" font-size="11">• เก็บสำเนา Log จาก rocky2 ป้องกันข้อมูลสูญหาย</text>
+
+ <rect x="505" y="160" width="320" height="84" rx="6" fill="#0f172a" stroke="#38bdf8"/>
+ <text x="516" y="180" fill="#38bdf8" font-size="12" font-weight="bold">2. Time Sync (chronyd &amp; timedatectl)</text>
+ <text x="516" y="198" fill="#e2e8f0" font-size="11">• ตั้งค่า NTP Server ใน /etc/chrony.conf (iburst)</text>
+ <text x="516" y="215" fill="#e2e8f0" font-size="11">• ตรวจสอบด้วย: chronyc sources -v</text>
+ <text x="516" y="232" fill="#94a3b8" font-size="10.5">ช่วยให้ Timestamp ของ Log ตรงกันทุกเครื่อง</text>
+ </svg>

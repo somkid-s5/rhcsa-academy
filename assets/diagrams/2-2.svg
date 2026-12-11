@@ -1,0 +1,41 @@
+<svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+ <!-- Box 1: at -->
+ <rect x="20" y="20" width="255" height="240" rx="12" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+ <text x="35" y="46" fill="#60a5fa" font-size="14" font-weight="bold">⏰ 1. คำสั่ง at (One-off Task)</text>
+ <text x="35" y="66" fill="#bfdbfe" font-size="11.5">รันครั้งเดียวตามเวลาที่กำหนด (ทนการรีบูต)</text>
+ <rect x="35" y="80" width="225" height="68" rx="6" fill="#0f172a" stroke="#2563eb"/>
+ <text x="45" y="100" fill="#93c5fd" font-size="11.5" font-weight="bold">ตัวอย่างเวลาที่รองรับ:</text>
+ <text x="45" y="118" fill="#e2e8f0" font-size="11">• at 1800 / at 1:00 PM</text>
+ <text x="45" y="135" fill="#e2e8f0" font-size="11">• at teatime (16:00) / at noon</text>
+ <rect x="35" y="160" width="225" height="84" rx="6" fill="#0f172a" stroke="#475569"/>
+ <text x="45" y="180" fill="#fcd34d" font-size="11.5" font-weight="bold">การจัดการคิวงาน:</text>
+ <text x="45" y="198" fill="#e2e8f0" font-size="11">• กด Ctrl + D เพื่อบันทึกงาน</text>
+ <text x="45" y="215" fill="#e2e8f0" font-size="11">• atq : ดูรายการงานในคิว</text>
+ <text x="45" y="232" fill="#e2e8f0" font-size="11">• atrm &lt;ID&gt; : ลบงานออกจากคิว</text>
+
+ <!-- Box 2: cron / crontab -->
+ <rect x="295" y="20" width="320" height="240" rx="12" fill="#143326" stroke="#22c55e" stroke-width="2"/>
+ <text x="310" y="46" fill="#4ade80" font-size="14" font-weight="bold">🔄 2. cron &amp; crontab (Recurring)</text>
+ <text x="310" y="66" fill="#bbf7d0" font-size="11.5">รันซ้ำตามรอบเวลาอัตโนมัติ (ตรวจสอบ Syntax ก่อนเซฟ)</text>
+ <rect x="310" y="80" width="290" height="72" rx="6" fill="#07130d" stroke="#16a34a"/>
+ <text x="322" y="100" fill="#86efac" font-size="12" font-weight="bold">รูปแบบ 5 ช่อง: [นาที] [ชม.] [วันที่] [เดือน] [วันสัปดาห์]</text>
+ <text x="322" y="120" fill="#fef08a" font-size="12" font-family="Consolas">*/5 10-11 * * * /usr/bin/free</text>
+ <text x="322" y="139" fill="#94a3b8" font-size="10.5">Macros: @reboot, @hourly, @daily, @weekly, @monthly</text>
+
+ <rect x="310" y="162" width="290" height="82" rx="6" fill="#07130d" stroke="#475569"/>
+ <text x="322" y="182" fill="#38bdf8" font-size="11.5" font-weight="bold">ความแตกต่างของตำแหน่งไฟล์:</text>
+ <text x="322" y="201" fill="#e2e8f0" font-size="11">• crontab -e → /var/spool/cron/&lt;user&gt; (ไม่ต้องใส่ user)</text>
+ <text x="322" y="220" fill="#e2e8f0" font-size="11">• /etc/crontab → งานระบบ (ต้องระบุชื่อ user ก่อนคำสั่ง)</text>
+
+ <!-- Box 3: systemd-tmpfiles -->
+ <rect x="635" y="20" width="205" height="240" rx="12" fill="#2e1a12" stroke="#f59e0b" stroke-width="2"/>
+ <text x="650" y="46" fill="#fbbf24" font-size="13.5" font-weight="bold">🧹 3. systemd-tmpfiles</text>
+ <text x="650" y="66" fill="#fde68a" font-size="11">ดูแลไฟล์ชั่วคราวแทน tmpwatch</text>
+ <rect x="650" y="82" width="175" height="162" rx="6" fill="#140b07" stroke="#d97706"/>
+ <text x="660" y="103" fill="#fcd34d" font-size="11" font-weight="bold">กฎมาตรฐานในระบบ:</text>
+ <text x="660" y="122" fill="#e2e8f0" font-size="11">• /tmp : ล้างไฟล์อายุ &gt; 10 วัน</text>
+ <text x="660" y="141" fill="#e2e8f0" font-size="11">• /var/tmp : ล้างอายุ &gt; 30 วัน</text>
+ <text x="660" y="165" fill="#94a3b8" font-size="10.5">ตำแหน่งไฟล์ตั้งค่า:</text>
+ <text x="660" y="182" fill="#7dd3fc" font-size="10.5">/usr/lib/tmpfiles.d/*.conf</text>
+ <text x="660" y="199" fill="#7dd3fc" font-size="10.5">/etc/tmpfiles.d/*.conf</text>
+ </svg>

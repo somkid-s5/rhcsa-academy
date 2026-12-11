@@ -1,0 +1,35 @@
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="niceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#ef4444"/>
+ <stop offset="50%" stop-color="#f59e0b"/>
+ <stop offset="100%" stop-color="#22c55e"/>
+ </linearGradient>
+ </defs>
+ <!-- Scale Box -->
+ <rect x="20" y="18" width="820" height="195" rx="12" fill="#181d2a" stroke="#38bdf8" stroke-width="2"/>
+ <text x="38" y="44" fill="#38bdf8" font-size="14" font-weight="bold">⚡ สเกลจัดลำดับความสำคัญโปรเซส (CPU Niceness Scale: -20 ถึง +19)</text>
+
+ <!-- Gradient Bar -->
+ <rect x="60" y="72" width="740" height="22" rx="11" fill="url(#niceGrad)"/>
+ <text x="60" y="64" fill="#f87171" font-size="12" font-weight="bold">-20 (สำคัญสูงสุด / ได้ CPU มากสุด)</text>
+ <text x="395" y="64" fill="#fcd34d" font-size="12" font-weight="bold">0 (ค่าเริ่มต้น Default)</text>
+ <text x="625" y="64" fill="#4ade80" font-size="12" font-weight="bold">+19 (สำคัญต่ำสุด / ยอมให้คนอื่นก่อน)</text>
+
+ <!-- Center marker -->
+ <line x1="430" y1="68" x2="430" y2="102" stroke="#fff" stroke-width="2.5"/>
+
+ <!-- Left Side: Root Only -->
+ <rect x="45" y="114" width="370" height="82" rx="8" fill="#3b0d11" stroke="#ef4444" stroke-width="1.5"/>
+ <text x="60" y="135" fill="#fca5a5" font-size="12.5" font-weight="bold">👑 เฉพาะ root เท่านั้น (ไปทางซ้าย / ค่าติดลบ)</text>
+ <text x="60" y="154" fill="#fee2e2" font-size="11">• ตั้งค่าติดลบได้: nice -n -10 &lt;command&gt;</text>
+ <text x="60" y="172" fill="#fee2e2" font-size="11">• ปรับเพิ่มความสำคัญโปรเซสที่รันอยู่: renice -n -15 -p &lt;PID&gt;</text>
+ <text x="60" y="188" fill="#fda4af" font-size="10.5">• ปรับค่าให้โปรเซสของผู้ใช้คนอื่นได้ทั้งหมด</text>
+
+ <!-- Right Side: Regular User -->
+ <rect x="445" y="114" width="370" height="82" rx="8" fill="#0c2d1e" stroke="#22c55e" stroke-width="1.5"/>
+ <text x="460" y="135" fill="#86efac" font-size="12.5" font-weight="bold">👤 ผู้ใช้ทั่วไป (ไปทางขวา / ค่าบวกเท่านั้น)</text>
+ <text x="460" y="154" fill="#dcfce7" font-size="11">• ปรับได้เฉพาะโปรเซสของตนเองเท่านั้น</text>
+ <text x="460" y="172" fill="#dcfce7" font-size="11">• ปรับได้เฉพาะค่าบวกมากขึ้น (เช่น 0 → +10)</text>
+ <text x="460" y="188" fill="#fde047" font-size="10.5">⚠️ เมื่อปรับเป็น +10 แล้ว ผู้ใช้ทั่วไปปรับกลับเป็น 0 เองไม่ได้!</text>
+ </svg>
